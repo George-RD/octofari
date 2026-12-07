@@ -148,13 +148,21 @@ final class OctofariAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         }
         viewModel.onRequestAccessibility = { [weak self] in
             self?.permissionsManager.requestAccessibilityPrompt()
-            self?.permissionsManager.openAccessibilitySettings()
+            // Wait briefly so macOS TCC finishes registering Octofari in the Accessibility list
+            // before System Settings opens.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                guard let self, !self.viewModel.permissions.isAccessibilityGranted else { return }
+                self.permissionsManager.openAccessibilitySettings()
+            }
         }
         viewModel.onOpenAccessibilitySettings = { [weak self] in
             self?.permissionsManager.openAccessibilitySettings()
         }
         viewModel.onOpenFullDiskAccessSettings = { [weak self] in
             self?.permissionsManager.openFullDiskAccessSettings()
+        }
+        viewModel.onRevealAppInFinder = { [weak self] in
+            self?.permissionsManager.revealAppInFinder()
         }
         viewModel.onLaunchProfile = { [weak self] profile in
             self?.launchProfile(profile)

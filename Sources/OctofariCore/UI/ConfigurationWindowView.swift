@@ -176,7 +176,6 @@ private struct PermissionsStepperBanner: View {
                     actionTitle: "Grant Accessibility"
                 ) {
                     viewModel.requestAccessibility()
-                    viewModel.openAccessibilitySettings()
                 }
 
                 Divider()
@@ -191,6 +190,24 @@ private struct PermissionsStepperBanner: View {
                     actionTitle: "Grant Full Disk Access"
                 ) {
                     viewModel.openFullDiskAccessSettings()
+                }
+
+                Divider()
+                    .opacity(0.5)
+
+                HStack(spacing: 8) {
+                    Image(systemName: "arrow.up.forward.app")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("Don't see Octofari in System Settings? Reveal it in Finder and drag it into the list.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Reveal App") {
+                        viewModel.revealAppInFinder()
+                    }
+                    .controlSize(.small)
+                    .buttonStyle(.bordered)
                 }
             }
         }

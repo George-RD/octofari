@@ -19,10 +19,11 @@ jobs:
       - name: Run unit tests
         run: swift test
 
-      - name: Build release .app bundle
+      - name: Build release .app bundle and DMG
         run: |
-          chmod +x scripts/build-app.sh
-          ./scripts/build-app.sh release
+          chmod +x scripts/build-app.sh scripts/build-dmg.sh
+          ./scripts/build-dmg.sh
           test -f dist/Octofari.app/Contents/MacOS/Octofari
           test -f dist/Octofari.app/Contents/Resources/AppIcon.icns
           test -f dist/Octofari.app/Contents/Info.plist
+          test -f dist/Octofari-1.0.0.dmg

@@ -61,6 +61,7 @@ public final class OctofariViewModel {
     @ObservationIgnored public var onRequestAccessibility: (() -> Void)?
     @ObservationIgnored public var onOpenAccessibilitySettings: (() -> Void)?
     @ObservationIgnored public var onOpenFullDiskAccessSettings: (() -> Void)?
+    @ObservationIgnored public var onRevealAppInFinder: (() -> Void)?
     @ObservationIgnored public var onLaunchProfile: ((SafariProfile) -> Void)?
     @ObservationIgnored public var onRefreshProfiles: (() -> Void)?
     @ObservationIgnored public var onSlotAssignmentChanged: ((SlotAssignment) -> Void)?
@@ -264,6 +265,10 @@ public final class OctofariViewModel {
 
     public func openFullDiskAccessSettings() {
         onOpenFullDiskAccessSettings?()
+    }
+
+    public func revealAppInFinder() {
+        onRevealAppInFinder?()
     }
 
     public func launchProfile(_ profile: SafariProfile) {

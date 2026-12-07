@@ -58,6 +58,7 @@ public protocol PermissionsChecking: AnyObject, Sendable {
     func requestAccessibilityPrompt()
     func openAccessibilitySettings()
     func openFullDiskAccessSettings()
+    func revealAppInFinder()
 }
 
 /// Tracks Safari window states and routes clicks to profiles.

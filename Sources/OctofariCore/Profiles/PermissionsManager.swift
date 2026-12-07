@@ -61,7 +61,7 @@ public final class PermissionsManager: PermissionsChecking, Sendable {
     }
 
     public func requestAccessibilityPrompt() {
-        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+        let options = ["AXTrustedCheckOptionPrompt": kCFBooleanTrue!] as CFDictionary
         _ = AXIsProcessTrustedWithOptions(options)
     }
 
@@ -71,5 +71,9 @@ public final class PermissionsManager: PermissionsChecking, Sendable {
 
     public func openFullDiskAccessSettings() {
         NSWorkspace.shared.open(Self.fullDiskAccessSettingsURL)
+    }
+
+    public func revealAppInFinder() {
+        NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
     }
 }

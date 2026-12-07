@@ -43,6 +43,13 @@ Octofari is an open-source, non-sandboxed macOS utility (macOS 14+) that splits 
 
 > **Note on Safari's native Dock icon:** macOS System Integrity Protection prevents third-party apps from hiding Safari's native Dock icon while Safari is running. For the cleanest Dock, you can unpin Safari from your Dock (*Right-click Safari → Options → Remove from Dock*) and keep Octofari pinned instead.
 
+## Download & Install
+
+1. Download **`Octofari-1.0.0.dmg`** from [GitHub Releases](https://github.com/George-RD/octofari/releases/latest).
+2. Open the `.dmg` and drag **Octofari.app** into **Applications**.
+3. Launch **Octofari** from `/Applications` and keep it in your Dock.
+4. Click **Grant Accessibility** in the setup card (macOS will register Octofari in *System Settings → Privacy & Security → Accessibility* so you can toggle it on). For Full Disk Access, click **Grant Full Disk Access** and use **Reveal App** to drag `Octofari.app` straight into the list.
+
 ## Building from Source
 
 Requires Swift 6.0+ / Xcode 16+ on macOS.
@@ -54,19 +61,14 @@ cd octofari
 # Run unit tests
 swift test
 
-# Build a signed (ad-hoc, non-sandboxed) Octofari.app bundle
+# Build a signed release Octofari.app bundle
 ./scripts/build-app.sh release
 
-# Launch the app
-open dist/Octofari.app
+# Or build a drag-to-Applications signed DMG installer (dist/Octofari-1.0.0.dmg)
+./scripts/build-dmg.sh
 ```
 
-To install into `/Applications`:
-
-```bash
-cp -R dist/Octofari.app /Applications/
-open /Applications/Octofari.app
-```
+> **Code Signing & Notarization:** `scripts/build-app.sh` and `scripts/build-dmg.sh` automatically sign with your `Developer ID Application` or `Apple Development` certificate (falling back to ad-hoc `-` if none is installed). For notarized public releases, pass `SIGNING_IDENTITY="Developer ID Application: ..."` and `NOTARY_PROFILE="<keychain-profile>"`.
 
 ## Architecture
 

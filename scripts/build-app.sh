@@ -9,6 +9,36 @@ VERSION="${OCTOFARI_VERSION:-1.0.0}"
 OUT_DIR="${ROOT_DIR}/dist"
 APP_BUNDLE="${OUT_DIR}/${APP_NAME}.app"
 
+# Auto-detect best available code signing identity unless explicitly provided.
+# Priority: SIGNING_IDENTITY env -> Developer ID Application -> Apple Development -> ad-hoc ("-").
+resolve_signing_identity() {
+    if [[ -n "${SIGNING_IDENTITY:-}" ]]; then
+        echo "${SIGNING_IDENTITY}"
+        return
+    fi
+
+    local identities
+    identities="$(security find-identity -v -p codesigning 2>/dev/null || true)"
+
+    local dev_id
+    dev_id="$(echo "${identities}" | grep -m1 'Developer ID Application:' | sed -E 's/.*"([^"]+)".*/\1/' || true)"
+    if [[ -n "${dev_id}" ]]; then
+        echo "${dev_id}"
+        return
+    fi
+
+    local apple_dev
+    apple_dev="$(echo "${identities}" | grep -m1 'Apple Development:' | sed -E 's/.*"([^"]+)".*/\1/' || true)"
+    if [[ -n "${apple_dev}" ]]; then
+        echo "${apple_dev}"
+        return
+    fi
+
+    echo "-"
+}
+
+IDENTITY="$(resolve_signing_identity)"
+
 echo "==> Building ${APP_NAME} (${CONFIG})..."
 cd "${ROOT_DIR}"
 swift build -c "${CONFIG}"
@@ -70,7 +100,13 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-echo "==> Ad-hoc code signing (non-sandboxed)..."
-codesign --force --deep --sign - "${APP_BUNDLE}"
+if [[ "${IDENTITY}" == "-" ]]; then
+    echo "==> Ad-hoc code signing (non-sandboxed)..."
+    codesign --force --deep --sign - "${APP_BUNDLE}"
+else
+    echo "==> Code signing with '${IDENTITY}' (hardened runtime, non-sandboxed)..."
+    codesign --force --deep --options runtime --timestamp --sign "${IDENTITY}" "${APP_BUNDLE}"
+fi
 
+codesign --verify --deep --strict "${APP_BUNDLE}"
 echo "==> Done: ${APP_BUNDLE}"
