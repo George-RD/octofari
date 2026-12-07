@@ -151,6 +151,9 @@ public struct ConfigurationWindowView: View {
 
 private struct PermissionsStepperBanner: View {
     let viewModel: OctofariViewModel
+    @State private var copiedSafariPath = false
+
+    private static let safariFolderPath = "~/Library/Containers/com.apple.Safari/Data/Library/Safari"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -183,13 +186,38 @@ private struct PermissionsStepperBanner: View {
 
                 PermissionRow(
                     stepNumber: 2,
-                    title: "Full Disk Access",
+                    title: "Safari Folder Access",
                     badge: "Recommended",
-                    description: "Reads exact Safari profile colors, SF Symbols, and profiles even while Safari is closed.",
+                    description: "Reads exact Safari profile colors & symbols. When macOS prompts, click \"Choose Folders\" and grant only Safari's folder (⌘⇧G → paste path)—no full-disk bypass needed.",
                     isGranted: viewModel.permissions.isFullDiskAccessGranted,
-                    actionTitle: "Grant Full Disk Access"
+                    actionTitle: "Open Settings"
                 ) {
                     viewModel.openFullDiskAccessSettings()
+                }
+
+                if !viewModel.permissions.isFullDiskAccessGranted {
+                    HStack(spacing: 8) {
+                        Image(systemName: "folder")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text(Self.safariFolderPath)
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        Spacer()
+                        Button(copiedSafariPath ? "Copied!" : "Copy Path") {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(Self.safariFolderPath, forType: .string)
+                            copiedSafariPath = true
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                                copiedSafariPath = false
+                            }
+                        }
+                        .controlSize(.small)
+                        .buttonStyle(.bordered)
+                    }
+                    .padding(.leading, 38)
                 }
 
                 Divider()

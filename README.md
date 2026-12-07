@@ -39,7 +39,7 @@ Octofari is an open-source, non-sandboxed macOS utility (macOS 14+) that splits 
 - **Safari 17+** with Safari Profiles enabled
 - **Permissions** (guided automatically in-app on first launch):
   - **Accessibility** (*Required*): Used to locate Octofari's live Dock icon geometry, intercept quadrant clicks (including Option+Click), and focus/launch Safari profile windows.
-  - **Full Disk Access** (*Recommended*): Used for read-only access to Safari's `SafariTabs.db` to read exact profile colors, SF Symbols, and profiles while Safari is quit. Without Full Disk Access, Octofari falls back to discovering profiles from Safari's `File → New Window` menu when Safari is running.
+  - **Safari Folder Access** (*Recommended*): Used for read-only access to `~/Library/Containers/com.apple.Safari/Data/Library/Safari/SafariTabs.db` to read exact profile colors, SF Symbols, and profiles while Safari is quit. On newer macOS versions that offer **"Choose Folders"** instead of Full Disk Access, click **Choose Folders**, press `⌘⇧G`, and grant access to only `~/Library/Containers/com.apple.Safari/Data/Library/Safari` (use the in-app **Copy Path** button). Without folder access, Octofari falls back to discovering profiles from Safari's `File → New Window` menu when Safari is running.
 
 > **Note on Safari's native Dock icon:** macOS System Integrity Protection prevents third-party apps from hiding Safari's native Dock icon while Safari is running. For the cleanest Dock, you can unpin Safari from your Dock (*Right-click Safari → Options → Remove from Dock*) and keep Octofari pinned instead.
 
