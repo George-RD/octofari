@@ -45,7 +45,7 @@ Octofari is an open-source, non-sandboxed macOS utility (macOS 14+) that splits 
 
 ## Download & Install
 
-1. Download **`Octofari-1.0.0.dmg`** from [GitHub Releases](https://github.com/George-RD/octofari/releases/latest).
+1. Download the latest **`Octofari-*.dmg`** from [GitHub Releases](https://github.com/George-RD/octofari/releases/latest).
 2. Open the `.dmg` and drag **Octofari.app** into **Applications**.
 3. Launch **Octofari** from `/Applications` and keep it in your Dock.
 4. Click **Grant Accessibility** in the setup card (macOS will register Octofari in *System Settings → Privacy & Security → Accessibility* so you can toggle it on). For Full Disk Access, click **Grant Full Disk Access** and use **Reveal App** to drag `Octofari.app` straight into the list.
