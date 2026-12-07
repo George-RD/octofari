@@ -759,7 +759,7 @@ private struct ProfileTraySection: View {
     let viewModel: OctofariViewModel
 
     private let columns = [
-        GridItem(.adaptive(minimum: 118, maximum: 170), spacing: 8)
+        GridItem(.adaptive(minimum: 155, maximum: 220), spacing: 8)
     ]
 
     var body: some View {
