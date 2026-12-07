@@ -72,6 +72,7 @@ final class OctofariAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
     private var configWindow: NSWindow?
     private var hoverState: DockHoverState = .idle
     private var lastRenderedIconState: DockIconState?
+    private var hasPromptedAccessibility = false
     private var activityTimer: Timer?
     private var permissionsTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
@@ -147,12 +148,16 @@ final class OctofariAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
             self?.windowController.openSafariProfilesSettings()
         }
         viewModel.onRequestAccessibility = { [weak self] in
-            self?.permissionsManager.requestAccessibilityPrompt()
-            // Wait briefly so macOS TCC finishes registering Octofari in the Accessibility list
-            // before System Settings opens.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                guard let self, !self.viewModel.permissions.isAccessibilityGranted else { return }
+            guard let self else { return }
+            // First click: trigger macOS's native Accessibility prompt, which registers Octofari
+            // in System Settings -> Accessibility and offers macOS's own "Open System Settings"
+            // button without System Settings stealing focus prematurely.
+            // Subsequent clicks: open System Settings directly (macOS suppresses repeat prompts).
+            self.permissionsManager.requestAccessibilityPrompt()
+            if self.hasPromptedAccessibility {
                 self.permissionsManager.openAccessibilitySettings()
+            } else {
+                self.hasPromptedAccessibility = true
             }
         }
         viewModel.onOpenAccessibilitySettings = { [weak self] in

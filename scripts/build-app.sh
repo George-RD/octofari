@@ -100,12 +100,14 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
+ENTITLEMENTS="${ROOT_DIR}/Resources/Octofari.entitlements"
+
 if [[ "${IDENTITY}" == "-" ]]; then
     echo "==> Ad-hoc code signing (non-sandboxed)..."
-    codesign --force --deep --sign - "${APP_BUNDLE}"
+    codesign --force --deep --entitlements "${ENTITLEMENTS}" --sign - "${APP_BUNDLE}"
 else
     echo "==> Code signing with '${IDENTITY}' (hardened runtime, non-sandboxed)..."
-    codesign --force --deep --options runtime --timestamp --sign "${IDENTITY}" "${APP_BUNDLE}"
+    codesign --force --deep --options runtime --timestamp --entitlements "${ENTITLEMENTS}" --sign "${IDENTITY}" "${APP_BUNDLE}"
 fi
 
 codesign --verify --deep --strict "${APP_BUNDLE}"
